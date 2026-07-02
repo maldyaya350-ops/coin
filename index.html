@@ -1,41 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Day #7 - Flip a coin game | Malek</title>
+    <title>Flip a Coin · Premium</title>
 </head>
-
 <body>
 
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
     <div class="container">
-        <div class="stats">
-            <p id="heads-count">Heads: 0</p>
-            <p id="tails-count">Tails: 0</p>
+        <div class="header">
+            <h1 class="title">Flip a Coin</h1>
+            <p class="subtitle">Heads or Tails?</p>
         </div>
-        <div class="coin" id="coin">
-            <div class="heads">
-                <img src="heads.svg">
-            </div>
-            <div class="tails">
-                <img src="tails.svg">
+
+        <div class="coin-wrapper" id="coinWrapper">
+            <div class="coin" id="coin">
+                <div class="coin-face heads">
+                    <img src="heads.svg" alt="Heads">
+                </div>
+                <div class="coin-face tails">
+                    <img src="tails.svg" alt="Tails">
+                </div>
             </div>
         </div>
+
+        <div class="result" id="result">Press Flip to start</div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Heads</span>
+                <span class="stat-value" id="heads-count">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Tails</span>
+                <span class="stat-value" id="tails-count">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Total</span>
+                <span class="stat-value" id="total-count">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Best Streak</span>
+                <span class="stat-value" id="streak-count">0</span>
+            </div>
+        </div>
+
+        <div class="bar-group">
+            <div class="bar-row">
+                <span class="bar-label">H</span>
+                <div class="bar-track">
+                    <div class="bar-fill bar-heads" id="heads-bar" style="width:50%"></div>
+                </div>
+                <span class="bar-pct" id="heads-pct">50%</span>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label">T</span>
+                <div class="bar-track">
+                    <div class="bar-fill bar-tails" id="tails-bar" style="width:50%"></div>
+                </div>
+                <span class="bar-pct" id="tails-pct">50%</span>
+            </div>
+        </div>
+
         <div class="buttons">
-            <button id="flip-button">
-                Flip Coin
-            </button>
-            <button id="reset-button">
-                Reset
-            </button>
+            <button id="flip-button">Flip Coin</button>
+            <button id="reset-button">Reset</button>
+        </div>
+
+        <div class="history-panel">
+            <div class="history-header">
+                <span class="history-title">History</span>
+                <span class="history-count" id="history-count">0 flips</span>
+            </div>
+            <div class="history-list" id="history-list">
+                <span class="history-empty">No flips yet</span>
+            </div>
         </div>
     </div>
 
-
     <script src="index.js"></script>
 </body>
-
 </html>
